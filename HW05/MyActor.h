@@ -29,6 +29,9 @@ public:
 	void TurnActor(FRotator Rotation);
 
 	UFUNCTION(BlueprintCallable, Category = "MyActor")
+	void RandomMove();
+
+	UFUNCTION(BlueprintCallable, Category = "MyActor")
 	void TriggerEvent();
 private:
 	int32 times;

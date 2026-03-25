@@ -24,7 +24,7 @@ void AMyActor::TurnActor(FRotator Rotation) {
 	SetActorRotation(CurrentRotation);
 }
 
-void AMyActor::TriggerEvent() {
+void AMyActor::RandomMove() {
 	TArray<float> RandArray;
 	RandArray.Init(0.f, 6);
 	for (int i = 0; i < 6; ++i) {
@@ -39,6 +39,14 @@ void AMyActor::TriggerEvent() {
 	TurnActor(Rotation);
 
 	total_dist += FVector::Dist(beforeLoc, GetActorLocation());
+}
+void AMyActor::TriggerEvent() {
+
+	FVector curLoc = GetActorLocation();
+	FRotator curRot = GetActorRotation();
+	SetActorLocation(FVector(curLoc.X * -1, curLoc.Y * -1, curLoc.Z * -1));
+	SetActorRotation(FRotator(curRot.Pitch * -1, curRot.Yaw * -1, curRot.Roll * -1));
+
 }
 
 void AMyActor::FinalReport() {
@@ -74,6 +82,8 @@ void AMyActor::Tick(float DeltaTime)
 		event_times += 1;
 		TriggerEvent();
 	}
+
+	RandomMove();
 
 	if (GEngine) {
 		GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Cyan, FString::Printf(TEXT("[%d%s : %s"), times, UTF8_TO_TCHAR(u8"번째 이동] 현재 좌표"), *GetActorLocation().ToString()));
